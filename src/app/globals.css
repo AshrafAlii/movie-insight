@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --film-black: #0a0a0a;
+  --film-void: #050508;
+  --film-gold: #c9a84c;
+  --film-amber: #e8b94f;
+  --film-cream: #f5ead6;
+  --film-ash: #8a8a8a;
+  --film-smoke: #1a1a1f;
+  --film-reel: #2a2a35;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--film-void);
+  color: var(--film-cream);
+  font-family: var(--font-body);
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--film-void); }
+::-webkit-scrollbar-thumb { background: var(--film-reel); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--film-gold); }
+
+/* Skeleton shimmer animation */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #1a1a1f 25%,
+    #2a2a35 50%,
+    #1a1a1f 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Gold gradient text */
+.gold-text {
+  background: linear-gradient(135deg, #c9a84c 0%, #e8b94f 50%, #c9a84c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Film strip decorative border */
+.film-strip-border {
+  position: relative;
+}
+.film-strip-border::before,
+.film-strip-border::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--film-gold), transparent);
+}
+.film-strip-border::before { top: 0; }
+.film-strip-border::after { bottom: 0; }
+
+/* Sentiment badge colors */
+.sentiment-positive { color: #4ade80; border-color: #4ade8040; background: #4ade8010; }
+.sentiment-mixed { color: #fbbf24; border-color: #fbbf2440; background: #fbbf2410; }
+.sentiment-negative { color: #f87171; border-color: #f8717140; background: #f8717110; }
+
+/* Focus styles */
+input:focus, button:focus-visible {
+  outline: 2px solid var(--film-gold);
+  outline-offset: 2px;
+}
